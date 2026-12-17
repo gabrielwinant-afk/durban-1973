@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Forces On The Floor · Durban, 1973</title>
+<style>
+:root{--paper:#fdfcf8;--box:#fbf8f2;--boxd:#f2ece0;--ink:#111;--soft:#5a5248;--note:#3a3530;--red:#8a1c1c;--rule:#2b2622}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper)}
+.map{max-width:1000px;margin:0 auto;padding:40px 40px 48px}
+header{text-align:center;border-bottom:1px solid var(--rule);padding-bottom:14px}
+h1{font-weight:normal;font-size:27px;letter-spacing:3px;margin:0 0 8px}
+.sub{font-style:italic;color:var(--soft);font-size:13px;margin:0}
+.intro{text-align:center;font-size:12px;color:var(--note);margin:16px 0 0}
+.how{text-align:center;font-size:12px;color:var(--red);margin:6px 0 0;font-style:italic}
+.controls{text-align:center;margin:10px 0 0}
+.controls button{font:inherit;font-size:11.5px;letter-spacing:1px;color:var(--red);background:none;border:1px solid var(--red);
+  border-radius:2px;padding:3px 10px;cursor:pointer}
+h2{font-weight:normal;font-size:12px;letter-spacing:3.5px;color:var(--red);margin:34px 0 12px;text-transform:uppercase}
+h2 small{font-size:12px;letter-spacing:1px;text-transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.grid.plants{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.box{background:var(--box);border:1.4px solid var(--rule);border-radius:2px;padding:14px 18px 12px;position:relative;
+  transition:opacity .15s,box-shadow .15s,border-color .15s}
+.box.wide{grid-column:1/-1}
+.box.state,.box.gates{background:var(--boxd)}
+.box.apart{border-color:var(--red);border-width:1.6px}
+.box h3{font-weight:normal;font-size:16px;margin:0 30px 6px 0}
+.num{position:absolute;top:15px;right:18px;color:var(--red);font-size:12.5px}
+.box p{font-size:12px;line-height:1.55;color:var(--soft);margin:0 0 5px}
+.named{list-style:none;margin:0 0 7px;padding:0}
+.named li{font-size:12px;line-height:1.6;color:var(--note)}
+.named b{font-weight:bold;color:var(--ink)}
+.more{display:none;border-top:1px solid #d8cfc0;margin-top:8px;padding-top:8px}
+.more p{color:var(--note)}
+.open .more{display:block}
+.toggle{font:inherit;font-size:11px;color:var(--red);background:none;border:0;padding:0;margin-top:4px;cursor:pointer}
+.toggle:hover{text-decoration:underline}
+.plant{text-align:center;cursor:pointer}
+.plant h3{font-size:13.5px;letter-spacing:1px;margin:0 0 3px}
+.plant .what{font-size:11px;color:var(--soft);margin:0 0 8px}
+.plant table{width:100%;border-top:1px solid #cfc6b6;padding-top:6px;margin-top:4px;font-size:11.5px;color:var(--note);
+  border-collapse:collapse}
+.plant td{padding:2px 0;text-align:left}
+.plant td.n{text-align:right}
+.plant td.dots{width:100%;background:radial-gradient(circle,#9a9080 .6px,transparent .7px) 0 70%/5px 4px repeat-x}
+.plant td:first-child{padding-right:6px;white-space:nowrap}
+.plant td.n{padding-left:6px}
+.plant p{margin:8px 0 0;font-size:11.5px}
+[data-links]:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.lighting .box,.lighting .named li[data-links]{opacity:.4}
+.lighting .lit,.lighting .named li.lit{opacity:1}
+.lighting .box.lit{border-color:var(--red);box-shadow:0 0 0 2px rgba(138,28,28,.18)}
+.named li[data-links]{cursor:pointer}
+.lighting .box.holds-lit{opacity:1}
+footer{border-top:1px solid var(--rule);margin-top:36px;padding-top:4px}
+footer p{font-size:12.5px;line-height:1.6;color:var(--note);margin:0 0 10px}
+footer p.last{font-style:italic;font-size:13px}
+.paper .how,.paper .controls,.paper .toggle{display:none}
+@media print{.how,.controls,.toggle{display:none}.more{display:block}.box{break-inside:avoid}}
+@media (max-width:600px){.map{padding:24px 14px}h1{font-size:21px;letter-spacing:2px}}
+</style></head><body><main class="map">
+<header>
+<h1>THE FORCES ON THE FLOOR</h1>
+<p class="sub">Durban, January 1973. Who is in this city, and where they stand.</p>
+</header>
+<p class="intro">This is the map everyone has. What each of these forces privately wants, and who among them is wavering, bluffing or being bought, you find out by playing.</p>
+<p class="how">Point at a workplace to see who works there. Open a box to read more.</p>
+<p class="controls"><button type="button" id="all">open every box</button></p>
+<section><h2>THOSE WHO HOLD THE GATES</h2>
+<div class="grid">
+<div class="box gates" id="g1" data-links="p1 p2 p3 p4" tabindex="0"><h3>The Employers · the Chamber</h3><span class="num">4</span><ul class="named"><li data-links="p2"><b>Brink</b> · Natal Consolidated Textiles</li><li data-links="p1"><b>Steenkamp</b> · Coronation Brick &amp; Tile</li><li data-links="p3"><b>Van Niekerk</b> · Pinetown Engineering Works, who chairs</li><li data-links="p4"><b>Reddy</b> · Reddy Garments</li></ul><p>Four firms, acting together, and quarrelling.</p><div class="more"><p>They hold the wages and the gates. They can shut the gates as well as open them, and lock out a workforce that has not gone out.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box gates" id="g2" data-links="p5" tabindex="0"><h3>The Labour Supply Company</h3><span class="num">1</span><ul class="named"><li><b>Desmond Hulley</b> · its manager</li></ul><p>Every African stevedore in Durban works for it.</p><div class="more"><p>The harbour's stevedoring firms put their African labour into one company in 1959. It recruits in Zululand, houses the men in the Southampton Street compound, and keeps order in the holds through its izinduna. Its manager sits with the Chamber when it meets. He has no vote there.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box gates" id="g3"><h3>The State · the Security Branch</h3><span class="num">4</span><p>They do not bargain. They watch, detain and remove.</p><div class="more"><p>They may approach anyone, at any time. Everyone can be seen by them, and everyone knows it.</p><p><i>You will learn their names when they want you to.</i></p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+</div></section>
+<section><h2>WHERE THEY WORK <small>— where the tiers actually meet</small></h2>
+<div class="grid plants">
+<div class="box plant" id="p1" tabindex="0" role="button" data-links="g1 g4 g5"><h3>CORONATION</h3><p class="what">brick and tile</p><table><tr><td>Migrants</td><td class="dots"></td><td class="n">5</td></tr><tr><td>Insiders</td><td class="dots"></td><td class="n">1</td></tr></table><p><i>Where it began. Already out.</i></p></div>
+<div class="box plant" id="p2" tabindex="0" role="button" data-links="g1 g4 g5 g6 g8"><h3>N.C.T.</h3><p class="what">the textile mill</p><table><tr><td>Migrants</td><td class="dots"></td><td class="n">6</td></tr><tr><td>Insiders</td><td class="dots"></td><td class="n">2</td></tr><tr><td>Indian workers</td><td class="dots"></td><td class="n">6</td></tr><tr><td>White workers</td><td class="dots"></td><td class="n">2</td></tr></table><p><i>Four groups on one floor.</i></p></div>
+<div class="box plant" id="p3" tabindex="0" role="button" data-links="g1 g5 g7 g8"><h3>PINETOWN</h3><p class="what">engineering, the metal trades</p><table><tr><td>Insiders</td><td class="dots"></td><td class="n">6</td></tr><tr><td>Coloured workers</td><td class="dots"></td><td class="n">2</td></tr><tr><td>White workers</td><td class="dots"></td><td class="n">3</td></tr></table><p><i>Where the colour bar is a wall.</i></p></div>
+<div class="box plant" id="p4" tabindex="0" role="button" data-links="g1 g6"><h3>REDDY GARMENTS</h3><p class="what">a small Indian-owned works</p><table><tr><td>Indian workers</td><td class="dots"></td><td class="n">4</td></tr></table><p><i>Where "our own" is a claim the boss makes on you.</i></p></div>
+<div class="box plant" id="p5" tabindex="0" role="button" data-links="g10 g2"><h3>THE HARBOUR</h3><p class="what">the ships and the wharf</p><table><tr><td>Dockworkers</td><td class="dots"></td><td class="n">7</td></tr></table><p><i>Not on strike. If the harbour stopped, the whole city would feel it.</i></p></div>
+</div></section>
+<section><h2>THE WORKING CLASS <small>— divided by law into tiers</small></h2>
+<div class="grid">
+<div class="box" id="g4" data-links="p1 p2" tabindex="0"><h3>Migrants · the hostels</h3><span class="num">11</span><p>Contract workers from the homelands, in the single-sex hostels. They have no right to be in the city: a migrant who is sacked goes home on a train. They began the strike.</p><div class="more"><p>The largest group, and the most exposed. They work in the brickworks and the mills.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box" id="g5" data-links="p1 p2 p3" tabindex="0"><h3>Insiders · Section 10</h3><span class="num">9</span><p>The legal right to live in the city. The best-placed and best-paid of the African workforce, with the deepest pockets in the room.</p><div class="more"><p>At Pinetown they are most of the workforce, and wherever they work they are experienced hands, slow to replace. Their savings can keep a striker out longer, their own or someone else's.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box" id="g6" data-links="p2 p4" tabindex="0"><h3>Indian workers</h3><span class="num">10</span><p>A large, long-established working class in this city, in the mills and the garment trade. They have a legal union channel the Africans are denied.</p><div class="more"><p>Their unions are cautious, racially segregated, and legal. They hold a foothold in the middle grades.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box" id="g7" data-links="p3" tabindex="0"><h3>Coloured workers</h3><span class="num">2</span><p>A small group in Natal, in the intermediate grades. Few in number, heavy in signal.</p><div class="more"><p>They stand between the African workforce and the white.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box" id="g8" data-links="p2 p3" tabindex="0"><h3>White workers · the registered unions</h3><span class="num">5</span><p>The skilled grades job reservation was written for. Real unions, protected by law. Not on strike.</p><div class="more"><p>They are by far the best paid. Which way they lean is their own affair.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box" id="g9"><h3>The Wages Commission</h3><span class="num">2</span><p>University students, and not volunteers. They publish, they advise, and they run a benefit fund. <i>A registered union pays their salaries.</i></p><div class="more"><p>They write the exposés, give legal advice, and host the meetings. They are educated allies, not workers. The state cannot buy them, but it can ban them.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box wide" id="g10" data-links="p5" tabindex="0"><h3>Dockworkers · the Point</h3><span class="num">7</span><p>Two workforces on one wharf. In the holds, the stevedores of the Labour Supply Company. On the wharf, the shore men of the Railways and Harbours, which is to say the government. Neither half can close the harbour alone.</p><div class="more"><p>They struck in 1969, and paid for it in mass deportations. They came out again in October, went back, and named nobody.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box apart wide" id="g11"><h3>The Women's Caucus</h3><span class="num">7</span><p>Not a tier but an <i>organisation</i>, older than this strike, built out of the burial societies, the church groups and the anti-pass campaigns. Its members sit in their own tiers <i>and</i> in the caucus. It is the one structure on this floor that crosses the lines the state drew.</p><div class="more"><p>They mean to see the women's demands carried, not deferred.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+</div></section>
+<section><h2>BEYOND THE FACTORY GATE</h2>
+<div class="grid">
+<div class="box" id="g12"><h3>The Locations · the township</h3><span class="num">13</span><p>The youth, the unemployed, the women who run the household budgets, the old political hands. Lawfully in the city. Their power is the street.</p><div class="more"><p>They are not workers in a factory, and the strike may live or die by them.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box" id="g13"><h3>The temperature of the townships</h3><p>Everyone can see it. Nobody owns it. It rises with hunger, with funerals, with what the police do. As it rises, what the street can do grows heavier, more dangerous, and harder to call back.</p><div class="more"><p><i>Watch it. It is the clock nobody is winding.</i></p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box" id="g14"><h3>Grey Street</h3><span class="num">1</span><ul class="named"><li><b>Soobramoney Perumal</b> · a trader</li></ul><p>A counter in the Indian quarter. The hostels buy their food there, on credit between paydays.</p><div class="more"><p>He sells maize meal, rice, sugar, paraffin, cloth and blankets, for cash and on credit. The older families on Grey Street remember January 1949, when African crowds came into the quarter and shops burned.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+</div></section>
+<section><h2>STANDING APART <small>— and every side wants them</small></h2>
+<div class="grid">
+<div class="box apart" id="g15"><h3>KwaZulu · the Chief, the King and the councillor</h3><span class="num">3</span><ul class="named"><li><b>Chief Zondi</b> · head of the KwaZulu government</li><li><b>King Simakade</b> · the King of the Zulu</li><li><b>Councillor Elliot Ntuli</b> · Community Development</li></ul><p>A homeland government a year old, and the house of Shaka. The Chief has a line to the rural districts where the hostel men's families live.</p><div class="more"><p>He has channels to power, and favours to give. The same hand reaches the homeland, where a family's land, standing and safety can be made easier or made harder at his word.</p><p>The King holds the name, and the Chief holds the offices. Last year the King spoke to the men at Coronation about their wages.</p><p><i>Whose side is such a man on?</i></p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box apart" id="g16"><h3>The registered union</h3><span class="num">1</span><ul class="named"><li><b>Marjorie Fletcher</b> · general secretary</li></ul><p>General secretary of the registered garment and textile union, and the Trade Union Council's officer in Durban. Its members are white, Indian and Coloured, in branches the law keeps apart. The law keeps Africans out.</p><div class="more"><p><i>An employer will receive her.</i></p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+<div class="box apart" id="g17"><h3>The press</h3><span class="num">2</span><ul class="named"><li><b>Hélène Aucamp</b> · the <i>Rand Daily Mail</i></li><li><b>Enoch Msomi</b> · <i>Ilanga lase Natal</i></li></ul><p>One correspondent sent down from Johannesburg, who knows nobody here. One reporter who has written for the Zulu paper for nineteen years.</p><div class="more"><p>Neither can win or lose this strike. The <i>Mail</i> can make the country see it, if the state lets it print. <i>Ilanga</i> prints names, numbers and notices, and the Security Branch reads every issue.</p></div><button type="button" class="toggle" aria-expanded="false">read more</button></div>
+</div></section>
+<footer>
+<h2>SEVENTY-FIVE PEOPLE. ONE CITY. FIVE ROUNDS.</h2>
+<p>You may speak privately with your own team, with everyone at your plant, and with the people your card names. Those are your channels. There are no others, and no private messages. To open a new line, meet publicly and ask for one (fast, but you were seen), or have a mutual contact introduce you (quiet, but now the go-between knows). People who know many people are worth knowing.</p>
+<p>Everything you say on the public floor is said in front of everyone, including the Security Branch. Everything you do that is seen can be used.</p>
+<p class="last"><i>The strike began at Coronation, before dawn, with men who had no union, no recognised leaders, and no legal right to do what they were doing.</i></p>
+</footer></main>
+<script>
+(function(){
+  var root=document.querySelector('.map');
+  if(location.hash==='#paper'){root.classList.add('paper');}
+  function links(el){return (el.getAttribute('data-links')||'').split(' ').filter(Boolean);}
+  var pinned=null;
+  function light(el){
+    clear();
+    if(!el){return;}
+    root.classList.add('lighting');
+    el.classList.add('lit');
+    var box=el.closest('.box'); if(box&&box!==el){box.classList.add('holds-lit');}
+    links(el).forEach(function(id){var t=document.getElementById(id); if(t){t.classList.add('lit');}});
+  }
+  function clear(){
+    root.classList.remove('lighting');
+    root.querySelectorAll('.lit,.holds-lit').forEach(function(e){e.classList.remove('lit','holds-lit');});
+  }
+  root.querySelectorAll('[data-links]').forEach(function(el){
+    el.addEventListener('mouseenter',function(){if(!pinned){light(el);}});
+    el.addEventListener('mouseleave',function(){if(!pinned){clear();}});
+    el.addEventListener('focus',function(){if(!pinned){light(el);}});
+    el.addEventListener('blur',function(){if(!pinned){clear();}});
+    if(el.classList.contains('plant')){
+      el.addEventListener('click',function(){ if(pinned===el){pinned=null;clear();} else {pinned=null;light(el);pinned=el;} });
+      el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}});
+    }
+  });
+  document.addEventListener('click',function(e){ if(pinned&&!e.target.closest('.plant')){pinned=null;clear();} });
+  root.querySelectorAll('.toggle').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var box=b.closest('.box'), open=box.classList.toggle('open');
+      b.setAttribute('aria-expanded',open?'true':'false');
+      b.textContent=open?'close':'read more';
+    });
+  });
+  var all=document.getElementById('all');
+  if(all){all.addEventListener('click',function(){
+    var opening=all.getAttribute('data-open')!=='1';
+    root.querySelectorAll('.box').forEach(function(box){
+      var b=box.querySelector('.toggle'); if(!b){return;}
+      box.classList.toggle('open',opening); b.setAttribute('aria-expanded',opening?'true':'false');
+      b.textContent=opening?'close':'read more';
+    });
+    all.setAttribute('data-open',opening?'1':'0'); all.textContent=opening?'close every box':'open every box';
+  });}
+})();
+</script></body></html>
