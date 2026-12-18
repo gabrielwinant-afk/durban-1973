@@ -134,7 +134,7 @@
   }
   .posture:focus-visible{outline:2px dashed var(--settled); outline-offset:2px;}
   .p-HOLDING{color:var(--struck);} .p-SPLIT{color:var(--settled);}
-  .p-BACK{color:var(--working);} .p-SCABBING{color:var(--struck); font-style:italic;}
+  .p-AT_WORK{color:var(--working);} .p-SCABBING{color:var(--struck); font-style:italic;}
   .p-NEUTRAL,.p-UNKNOWN{color:var(--chalk-dim);}
   
   .p-BOYCOTTING{color:var(--settled);} .p-MARCHING{color:var(--struck);}
@@ -168,6 +168,9 @@
   }
   #mode:focus-visible{outline:2px dashed var(--settled);}
   body.present .pr-ctl, body.present footer .hint, body.present #notices:empty{visibility:hidden;}
+  body.readonly .pr-ctl, body.readonly footer{display:none;}
+  body.readonly button{cursor:default; pointer-events:none;}
+  body.readonly .posture{border-bottom-color:transparent;}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
 </head>
@@ -220,7 +223,7 @@
     {id:'township', who:'THE LOCATIONS'},
     {id:'caucus',   who:"THE WOMEN'S CAUCUS"}
   ];
-  var POSTURES=['UNKNOWN','HOLDING','SPLIT','BACK'];
+  var POSTURES=['UNKNOWN','HOLDING','SPLIT','AT WORK'];   // ⚖ (Gabe, 2026-12-18) 'at work', not 'back': some never struck
   var WHITE_POSTURES=['UNKNOWN','SCABBING','NEUTRAL','SUPPORT','STRIKING'];
   var TOWNSHIP_POSTURES=['UNKNOWN','QUIET','BOYCOTTING','MARCHING','HUNGRY'];
   var CAUCUS_POSTURES=['UNKNOWN','ORGANISED','CARRYING','SHELTERING','DIVIDED'];
@@ -238,6 +241,7 @@
     reddy:'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M19 8 L12 12 L8 21 L14 25 L14 40 L34 40 L34 25 L40 21 L36 12 L29 8 C29 13 19 13 19 8 Z"/></svg>',
     point:'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="9" r="3"/><line x1="24" y1="12" x2="24" y2="41"/><line x1="16" y1="19" x2="32" y2="19"/><path d="M9 29 C9 38 17 42 24 42 C31 42 39 38 39 29"/><line x1="9" y1="29" x2="6" y2="32"/><line x1="9" y1="29" x2="12" y2="32.5"/><line x1="39" y1="29" x2="42" y2="32"/><line x1="39" y1="29" x2="36" y2="32.5"/></g></svg>'
   };
+  var READONLY=true;
   var GAUGE=['QUIESCENT','RESTIVE','DEFIANT','UNGOVERNABLE'];
   var S={round:1, plants:{}, teams:{}, notices:'', gauge:1};
   var LEVELS=['RUNNING','SLOWED','HALF','CRAWLING','STOPPED'];
@@ -325,7 +329,7 @@
       var list=postureList(t.id);
       var pos=list[S.teams[t.id]];
       th+='<div class="team"><span class="who">'+t.who+'</span>'
-        +'<button class="posture p-'+pos+'" data-team="'+t.id+'" aria-label="'+t.who+' posture: '+pos+'. Click to change.">'+pos+'</button></div>';
+        +'<button class="posture p-'+pos.replace(/ /g,'_')+'" data-team="'+t.id+'" aria-label="'+t.who+' posture: '+pos+'. Click to change.">'+pos+'</button></div>';
     });
     document.getElementById('teams').innerHTML=th;
 
@@ -339,6 +343,7 @@
   }
 
   document.body.addEventListener('click',function(e){
+    if(READONLY) return;
     var b=e.target.closest('button'); if(!b) return;
     if(b.id==='round'){S.round=S.round%5+1; render(); return;}
     if(b.id==='gauge'){S.gauge=((S.gauge||0)+1)%GAUGE.length; render(); return;}
@@ -367,6 +372,8 @@
     S.notices=e.target.innerText; save();
   });
 
+  if(READONLY){document.body.classList.add('readonly'); var _nt=document.getElementById('notices'); _nt.contentEditable='false';
+    document.querySelectorAll('button').forEach(function(b){b.tabIndex=-1; b.removeAttribute('aria-label');});}
   try{S=JSON.parse(decodeURIComponent(escape(atob('eyJyb3VuZCI6IDEsICJwbGFudHMiOiB7ImNvcm9uYXRpb24iOiB7InN0IjogMSwgIm91dCI6IDYsICJpbiI6IDAsICJsdiI6IDQsICJtb3ZlcyI6IFtdLCAic3BrIjogW10sICJ3ayI6IDB9LCAibmN0IjogeyJzdCI6IDAsICJvdXQiOiAwLCAiaW4iOiAxNiwgImx2IjogMCwgIm1vdmVzIjogW10sICJzcGsiOiBbXSwgIndrIjogMH0sICJwZXciOiB7InN0IjogMCwgIm91dCI6IDAsICJpbiI6IDExLCAibHYiOiAwLCAibW92ZXMiOiBbXSwgInNwayI6IFtdLCAid2siOiAwfSwgInJlZGR5IjogeyJzdCI6IDAsICJvdXQiOiAwLCAiaW4iOiA0LCAibHYiOiAwLCAibW92ZXMiOiBbXSwgInNwayI6IFtdLCAid2siOiAwfSwgInBvaW50IjogeyJzdCI6IDAsICJvdXQiOiAwLCAiaW4iOiA3LCAibHYiOiAwLCAibW92ZXMiOiBbXSwgInNwayI6IFtdLCAid2siOiAwfX0sICJ0ZWFtcyI6IHsiaG9zdGVsIjogMiwgImluc2lkZXIiOiAyLCAiaW5kaWFuIjogMywgImNvbG91cmVkIjogMywgIndoaXRlIjogMCwgInRvd25zaGlwIjogMSwgImNhdWN1cyI6IDF9LCAibm90aWNlcyI6ICJOT1RJQ0UgVE8gRU1QTE9ZRUVTLiBXb3JrIGNvbnRpbnVlZCBub3JtYWxseSB0aGlzIHdlZWsgYXQgTmF0YWwgQ29uc29saWRhdGVkIFRleHRpbGVzIGFuZCBhdCBQaW5ldG93biBFbmdpbmVlcmluZyBXb3JrcyBhbmQgYXQgUmVkZHkgR2FybWVudHMuIFx1MjAxNCBBIHN0b3BwYWdlIHdhcyByZXBvcnRlZCBhdCAxIHByZW1pc2VzIGFuZCBpcyByZWNlaXZpbmcgYXR0ZW50aW9uLiBcdTIwMTQgVGhlIHB1YmxpYyBpcyByZW1pbmRlZCB0aGF0IGdhdGhlcmluZ3MgcmVxdWlyZSB0aGUgcGVybWlzc2lvbiBvZiB0aGUgbWFnaXN0cmF0ZS4gXHUyMDE0IFRoZXJlIGlzIG5vIGNhdXNlIGZvciBhbGFybS4iLCAiZ2F1Z2UiOiAxfQ=='))));if(S.gauge===undefined){S.gauge=1;}}catch(e){load();} render();
 })();
 </script>
