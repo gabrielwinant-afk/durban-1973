@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DURBAN — THE BOARD</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board:#22312B; --board-lo:#1B2823;
+    --chalk:#E9E4D4; --chalk-dim:#9DAA9F;
+    --struck:#D8543C; --settled:#D9A93C; --working:#8FAE8B;
+    --rule:#3A4A42;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(233,228,212,.045), transparent 45%),
+      radial-gradient(ellipse at 85% 90%, rgba(233,228,212,.035), transparent 40%),
+      var(--board);
+    color:var(--chalk);
+    font-family:'Courier Prime','Courier New',monospace;
+    min-height:100%;
+    padding:2.2rem 2.5rem 1.4rem;
+  }
+  
+  header{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:2px solid var(--chalk); padding-bottom:.55rem; margin-bottom:1.6rem;
+  }
+  h1{
+    font-family:'Saira Stencil One','Arial Black',sans-serif;
+    font-size:clamp(1.6rem,3.4vw,2.6rem); letter-spacing:.14em; font-weight:400;
+  }
+  h1 small{font-size:.45em; letter-spacing:.3em; color:var(--chalk-dim); display:block; margin-top:.1rem;}
+  #round{
+    font-family:'Saira Stencil One','Arial Black',sans-serif;
+    font-size:clamp(1.1rem,2.2vw,1.7rem); letter-spacing:.12em;
+    background:none; border:2px solid var(--chalk); color:var(--chalk);
+    padding:.25em .7em; cursor:pointer; border-radius:2px;
+  }
+  #round:focus-visible{outline:3px dashed var(--settled); outline-offset:3px;}
+  
+  .plants{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.4rem; margin-bottom:1.8rem;}
+  @media(max-width:900px){.plants{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.plants{grid-template-columns:1fr;} body{padding:1.2rem;}}
+  .plant{
+    border:1.5px solid var(--rule); border-radius:3px;
+    background:linear-gradient(180deg, rgba(233,228,212,.03), transparent 30%), var(--board-lo);
+    padding:1rem 1rem 1.1rem; display:flex; flex-direction:column; gap:.7rem; min-height:15.5rem;
+  }
+  .plant h2{
+    font-family:'Saira Stencil One','Arial Black',sans-serif; font-weight:400;
+    font-size:1.15rem; letter-spacing:.09em; line-height:1.25;
+  }
+  .plant .sub{font-size:.72rem; color:var(--chalk-dim); letter-spacing:.06em; margin-top:-.45rem;}
+  
+  .stamp{
+    align-self:flex-start; cursor:pointer; background:none;
+    font-family:'Saira Stencil One','Arial Black',sans-serif; font-size:.95rem; letter-spacing:.18em;
+    padding:.28em .75em; border:2.5px solid currentColor; border-radius:4px;
+    transform:rotate(-2.5deg); opacity:.92;
+    -webkit-mask-image:radial-gradient(circle at 30% 40%, black 92%, transparent 100%);
+  }
+  .stamp:focus-visible{outline:3px dashed var(--settled); outline-offset:3px;}
+  .WORKING{color:var(--working);} .STRUCK{color:var(--struck);} .SETTLED{color:var(--settled);} .LOCKOUT{color:#7FA8C9;}
+  
+  .pressure{margin-top:auto;}
+  .pressure .label{font-size:.68rem; letter-spacing:.28em; color:var(--chalk-dim);}
+  .pr-row{display:flex; align-items:center; gap:.7rem; margin-top:.15rem;}
+  .pr-num{
+    font-family:'Saira Stencil One','Arial Black',sans-serif;
+    font-size:2.7rem; line-height:1; min-width:1.4em;
+  }
+  .tally{display:flex; gap:.55rem; flex-wrap:wrap; align-items:center; min-height:2.2rem;}
+  .tgroup{position:relative; display:inline-block; width:2rem; height:2rem;}
+  .tgroup span{
+    position:absolute; top:.1rem; bottom:.1rem; width:2.5px; background:var(--chalk);
+    border-radius:2px; opacity:.9;
+  }
+  .tgroup span:nth-child(1){left:0; transform:rotate(2deg);}
+  .tgroup span:nth-child(2){left:.42rem; transform:rotate(-2deg);}
+  .tgroup span:nth-child(3){left:.84rem; transform:rotate(1.5deg);}
+  .tgroup span:nth-child(4){left:1.26rem; transform:rotate(-1deg);}
+  .tgroup span.slash{
+    left:-.25rem; right:-.2rem; width:auto; height:2.5px; top:50%;
+    transform:rotate(-24deg); background:var(--chalk);
+  }
+.ico-wrap{text-align:center; margin:.2rem 0 .1rem;}
+  .ico{width:42px; height:42px; color:var(--chalk); opacity:.9;}
+    .pr-note{font-family:'Courier Prime',monospace; font-size:.82rem; color:var(--chalk); line-height:1.3; margin-top:.2rem;}
+  .p-STRIKING{color:var(--struck); font-weight:700;}
+  .pr-ctl{display:flex; flex-direction:column; gap:.3rem;}
+  .pr-ctl button{
+    width:1.7rem; height:1.55rem; background:none; border:1.5px solid var(--rule);
+    color:var(--chalk-dim); font-family:inherit; font-size:1rem; cursor:pointer; border-radius:2px;
+  }
+  .pr-ctl button:hover{border-color:var(--chalk); color:var(--chalk);}
+  .pr-ctl button:focus-visible{outline:2px dashed var(--settled);}
+  
+  .level{
+    background:none; border:none; cursor:pointer; padding:0; text-align:left;
+    font-family:'Saira Stencil One','Arial Black',sans-serif; font-size:1.05rem; letter-spacing:.14em;
+  }
+  .level:focus-visible{outline:2px dashed var(--settled); outline-offset:2px;}
+  .lv-RUNNING{color:var(--working);} .lv-SLOWED{color:var(--settled);} .lv-HALF{color:var(--settled);}
+  .lv-CRAWLING{color:var(--struck);} .lv-STOPPED{color:var(--struck); text-decoration:underline; text-underline-offset:.2em;}
+  .lv-UNKNOWN{color:var(--chalk-dim);}
+  .facts{font-size:.78rem; line-height:1.4; color:var(--chalk); margin-top:.3rem;}
+  .facts .dim{color:var(--chalk-dim);}
+  .tally .dim{color:var(--chalk-dim); font-size:.8rem;}
+  .moves{font-size:.78rem; line-height:1.35; color:var(--chalk); margin-top:.35rem; font-style:italic;}
+  .speaks{margin-top:.55rem; border-top:1px dashed var(--rule); padding-top:.4rem;}
+  .speaks .label, .output .label{font-size:.68rem; letter-spacing:.28em; color:var(--chalk-dim);}
+  .speaks div.row{font-size:.76rem; line-height:1.4;}
+  .speaks .tm{color:var(--chalk-dim);}
+  .speaks .pl{font-size:.7rem; line-height:1.35; color:var(--chalk); padding-left:.8rem; margin-bottom:.2rem; font-style:italic;}
+  
+  .band{border-top:1.5px solid var(--rule); padding-top:.9rem; margin-top:.4rem;}
+  .band h3{
+    font-size:.7rem; letter-spacing:.34em; color:var(--chalk-dim);
+    font-weight:400; margin-bottom:.7rem;
+  }
+  .teams{display:grid; grid-template-columns:repeat(6,1fr); gap:.9rem;}
+  @media(max-width:900px){.teams{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:520px){.teams{grid-template-columns:repeat(2,1fr);}}
+  .team{font-size:.8rem; line-height:1.4;}
+  .team .who{color:var(--chalk-dim); letter-spacing:.04em; display:block; font-size:.72rem;}
+  .posture{
+    background:none; border:none; border-bottom:1.5px dashed var(--rule);
+    color:var(--chalk); font-family:inherit; font-size:.86rem; font-weight:700;
+    letter-spacing:.05em; cursor:pointer; padding:.1em 0; text-align:left;
+  }
+  .posture:focus-visible{outline:2px dashed var(--settled); outline-offset:2px;}
+  .p-HOLDING{color:var(--struck);} .p-SPLIT{color:var(--settled);}
+  .p-BACK{color:var(--working);} .p-SCABBING{color:var(--struck); font-style:italic;}
+  .p-NEUTRAL,.p-UNKNOWN{color:var(--chalk-dim);}
+  
+  .p-BOYCOTTING{color:var(--settled);} .p-MARCHING{color:var(--struck);}
+  .p-HUNGRY{color:var(--working); font-style:italic;} .p-QUIET{color:var(--chalk-dim);}
+  
+  .p-ORGANISED{color:var(--settled);} .p-CARRYING{color:var(--struck);}
+  .p-SHELTERING{color:var(--struck); font-style:italic;} .p-DIVIDED{color:var(--working);}
+  .gauge{
+    background:none; border:2px solid currentColor; border-radius:4px; cursor:pointer;
+    font-family:'Saira Stencil One','Arial Black',sans-serif; font-size:1.05rem; letter-spacing:.2em;
+    padding:.3em 1em; transform:rotate(-1deg);
+  }
+  .gauge:focus-visible{outline:3px dashed var(--settled); outline-offset:3px;}
+  .g-QUIESCENT{color:var(--chalk-dim);} .g-RESTIVE{color:var(--settled);}
+  .g-DEFIANT{color:var(--struck);} .g-UNGOVERNABLE{color:var(--struck); text-decoration:underline; text-underline-offset:.25em;}
+  #notices{
+    width:100%; min-height:2.4rem; background:none; border:none; color:var(--chalk);
+    font-family:inherit; font-size:.92rem; line-height:1.55; outline:none;
+  }
+  #notices:empty::before{content:attr(data-hint); color:var(--chalk-dim); font-style:italic;}
+  
+  footer{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:1.5rem; padding-top:.6rem; border-top:1.5px solid var(--rule);
+    font-size:.68rem; color:var(--chalk-dim); letter-spacing:.05em;
+  }
+  #mode{
+    background:none; border:1.5px solid var(--rule); color:var(--chalk-dim);
+    font-family:inherit; font-size:.68rem; letter-spacing:.1em; padding:.35em .8em;
+    cursor:pointer; border-radius:2px;
+  }
+  #mode:focus-visible{outline:2px dashed var(--settled);}
+  body.present .pr-ctl, body.present footer .hint, body.present #notices:empty{visibility:hidden;}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<script>try{location.hash='eyJyb3VuZCI6IDEsICJwbGFudHMiOiB7ImNvcm9uYXRpb24iOiB7InN0IjogMSwgIm91dCI6IDYsICJpbiI6IDAsICJsdiI6IDQsICJtb3ZlcyI6IFtdLCAic3BrIjogW10sICJ3ayI6IDB9LCAibmN0IjogeyJzdCI6IDAsICJvdXQiOiAwLCAiaW4iOiAxNiwgImx2IjogMCwgIm1vdmVzIjogW10sICJzcGsiOiBbXSwgIndrIjogMH0sICJwZXciOiB7InN0IjogMCwgIm91dCI6IDAsICJpbiI6IDExLCAibHYiOiAwLCAibW92ZXMiOiBbXSwgInNwayI6IFtdLCAid2siOiAwfSwgInJlZGR5IjogeyJzdCI6IDAsICJvdXQiOiAwLCAiaW4iOiA0LCAibHYiOiAwLCAibW92ZXMiOiBbXSwgInNwayI6IFtdLCAid2siOiAwfSwgInBvaW50IjogeyJzdCI6IDAsICJvdXQiOiAwLCAiaW4iOiA3LCAibHYiOiAwLCAibW92ZXMiOiBbXSwgInNwayI6IFtdLCAid2siOiAwfX0sICJ0ZWFtcyI6IHsiaG9zdGVsIjogMiwgImluc2lkZXIiOiAyLCAiaW5kaWFuIjogMywgImNvbG91cmVkIjogMywgIndoaXRlIjogMCwgInRvd25zaGlwIjogMSwgImNhdWN1cyI6IDF9LCAibm90aWNlcyI6ICJOT1RJQ0UgVE8gRU1QTE9ZRUVTLiBXb3JrIGNvbnRpbnVlZCBub3JtYWxseSB0aGlzIHdlZWsgYXQgTmF0YWwgQ29uc29saWRhdGVkIFRleHRpbGVzIGFuZCBhdCBQaW5ldG93biBFbmdpbmVlcmluZyBXb3JrcyBhbmQgYXQgUmVkZHkgR2FybWVudHMuIFx1MjAxNCBBIHN0b3BwYWdlIHdhcyByZXBvcnRlZCBhdCAxIHByZW1pc2VzIGFuZCBpcyByZWNlaXZpbmcgYXR0ZW50aW9uLiBcdTIwMTQgVGhlIHB1YmxpYyBpcyByZW1pbmRlZCB0aGF0IGdhdGhlcmluZ3MgcmVxdWlyZSB0aGUgcGVybWlzc2lvbiBvZiB0aGUgbWFnaXN0cmF0ZS4gXHUyMDE0IFRoZXJlIGlzIG5vIGNhdXNlIGZvciBhbGFybS4iLCAiZ2F1Z2UiOiAxfQ==';}catch(e){}</script>
+<body><nav style="font-family:Helvetica,Arial,sans-serif;font-size:15px;padding:10px 16px;background:#1b1b1b;position:relative;z-index:1000"><a href="../index.html" style="color:#f2efe6;margin-right:18px;text-decoration:underline">This week</a><a href="../weeks.html" style="color:#f2efe6;margin-right:18px;text-decoration:underline">Every week</a><a href="../briefing.html" style="color:#f2efe6;margin-right:18px;text-decoration:underline">The briefing</a><a href="../map.html" style="color:#f2efe6;margin-right:18px;text-decoration:underline">The map</a></nav>
+<header>
+  <h1>DURBAN — JANUARY 1973<small>SITUATION OF THE PLANTS · POSTED BY ORDER</small></h1>
+  <button id="round" aria-label="Advance the round">ROUND 1</button>
+</header>
+
+<section class="plants" id="plants" aria-label="The plants"></section>
+
+<section class="band">
+  <h3>POSTURES REPORTED</h3>
+  <div class="teams" id="teams"></div>
+</section>
+
+<section class="band">
+  <h3>THE TOWNSHIP</h3>
+  <button class="gauge g-QUIESCENT" id="gauge" aria-label="Township gauge. Click to change.">QUIESCENT</button>
+</section>
+
+<section class="band">
+  <h3>SOUTH AFRICAN BROADCASTING CORPORATION</h3>
+  <div id="notices" contenteditable="true" spellcheck="false"
+       data-hint="NOTICE TO EMPLOYEES: … / By order of the Divisional Commissioner: … / Settlement announced at: … (click to write)"></div>
+</section>
+
+<footer>
+  <span class="hint">click a stamp to change a plant · click the output to cycle it · +/− chalks the men out · click a posture to cycle · the caucus and the locations post a posture too · the address bar carries the board — bookmark it after each round</span>
+  <button id="mode">PRESENTATION MODE</button>
+</footer>
+
+<script>
+(function(){
+  var PLANTS=[
+    {id:'coronation', name:'CORONATION BRICK & TILE', sub:'brick & tile — hostel labour'},
+    {id:'nct',        name:'NATAL CONSOLIDATED TEXTILES', sub:'the mills — Indian, insider &amp; hostel workers'},
+    {id:'pew',        name:'PINETOWN ENGINEERING WORKS', sub:'metal trades — insiders, Coloured grades, white artisans'},
+    {id:'reddy',      name:'REDDY GARMENTS', sub:'garments — Indian workforce'},
+    {id:'point',      name:'THE POINT', sub:'Durban harbour — stevedoring; if it stops, everything stops'}
+  ];
+  var STATUSES=['WORKING','STRUCK','LOCKOUT','SETTLED'];
+  var TEAMS=[
+    {id:'hostel',   who:'HOSTEL / MIGRANTS'},
+    {id:'insider',  who:'INSIDERS'},
+    {id:'indian',   who:'INDIAN WORKERS'},
+    {id:'coloured', who:'COLOURED GRADES'},
+    {id:'white',    who:'WHITE UNION'},
+    {id:'township', who:'THE LOCATIONS'},
+    {id:'caucus',   who:"THE WOMEN'S CAUCUS"}
+  ];
+  var POSTURES=['UNKNOWN','HOLDING','SPLIT','BACK'];
+  var WHITE_POSTURES=['UNKNOWN','SCABBING','NEUTRAL','SUPPORT','STRIKING'];
+  var TOWNSHIP_POSTURES=['UNKNOWN','QUIET','BOYCOTTING','MARCHING','HUNGRY'];
+  var CAUCUS_POSTURES=['UNKNOWN','ORGANISED','CARRYING','SHELTERING','DIVIDED'];
+  function postureList(id){
+    if(id==='white')    return WHITE_POSTURES;
+    if(id==='township') return TOWNSHIP_POSTURES;
+    if(id==='caucus')   return CAUCUS_POSTURES;
+    return POSTURES;
+  }
+
+  var ICONS={
+    coronation:'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="12" width="15" height="7"/><rect x="24" y="12" width="15" height="7"/><rect x="15" y="21" width="15" height="7"/><rect x="5" y="30" width="15" height="7"/><rect x="24" y="30" width="15" height="7"/></g></svg>',
+    nct:'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="24" cy="10" rx="12" ry="3.5"/><ellipse cx="24" cy="38" rx="12" ry="3.5"/><line x1="12" y1="10" x2="12" y2="38"/><line x1="36" y1="10" x2="36" y2="38"/><line x1="17" y1="17" x2="31" y2="17"/><line x1="17" y1="24" x2="31" y2="24"/><line x1="17" y1="31" x2="31" y2="31"/></g></svg>',
+    pew:'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="8.5"/><circle cx="24" cy="24" r="3"/><line x1="33" y1="24" x2="38" y2="24"/><line x1="15" y1="24" x2="10" y2="24"/><line x1="24" y1="33" x2="24" y2="38"/><line x1="24" y1="15" x2="24" y2="10"/><line x1="30.4" y1="30.4" x2="33.9" y2="33.9"/><line x1="17.6" y1="17.6" x2="14.1" y2="14.1"/><line x1="30.4" y1="17.6" x2="33.9" y2="14.1"/><line x1="17.6" y1="30.4" x2="14.1" y2="33.9"/></g></svg>',
+    reddy:'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M19 8 L12 12 L8 21 L14 25 L14 40 L34 40 L34 25 L40 21 L36 12 L29 8 C29 13 19 13 19 8 Z"/></svg>',
+    point:'<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="9" r="3"/><line x1="24" y1="12" x2="24" y2="41"/><line x1="16" y1="19" x2="32" y2="19"/><path d="M9 29 C9 38 17 42 24 42 C31 42 39 38 39 29"/><line x1="9" y1="29" x2="6" y2="32"/><line x1="9" y1="29" x2="12" y2="32.5"/><line x1="39" y1="29" x2="42" y2="32"/><line x1="39" y1="29" x2="36" y2="32.5"/></g></svg>'
+  };
+  var GAUGE=['QUIESCENT','RESTIVE','DEFIANT','UNGOVERNABLE'];
+  var S={round:1, plants:{}, teams:{}, notices:'', gauge:1};
+  var LEVELS=['RUNNING','SLOWED','HALF','CRAWLING','STOPPED'];
+  function blank(){return {st:0,out:0,'in':0,lv:null,wk:0,moves:[],spk:[]};}
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  PLANTS.forEach(function(p){S.plants[p.id]=blank();});
+  TEAMS.forEach(function(t){S.teams[t.id]=0;});
+
+  function load(){
+    try{
+      if(location.hash.length>1){
+        var d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+        if(d&&d.plants){S=d;}
+        if(S.gauge===undefined){S.gauge=1;}
+        PLANTS.forEach(function(p){if(!S.plants[p.id]){S.plants[p.id]=blank();}});
+      }
+    }catch(e){}
+  }
+  function save(){
+    try{
+      history.replaceState(null,'','#'+btoa(unescape(encodeURIComponent(JSON.stringify(S)))));
+    }catch(e){}
+  }
+
+  function tallyHTML(n){
+    var h='';
+    var groups=Math.floor(n/5), rem=n%5;
+    for(var g=0; g<groups; g++){
+      h+='<span class="tgroup"><span></span><span></span><span></span><span></span><span class="slash"></span></span>';
+    }
+    if(rem>0){
+      h+='<span class="tgroup">';
+      for(var i=0;i<rem;i++){h+='<span></span>';}
+      h+='</span>';
+    }
+    return h;
+  }
+
+  function render(){
+    document.getElementById('round').textContent =
+      S.round<5 ? 'ROUND '+S.round : 'FINAL';
+    var ph='';
+    PLANTS.forEach(function(p){
+      var st=S.plants[p.id];
+      var status=STATUSES[st.st];
+      ph+='<article class="plant">'
+        +'<div class="ico-wrap">'+(ICONS[p.id]||'')+'</div>'
+        +'<h2>'+p.name+'</h2><div class="sub">'+p.sub+'</div>'
+        +'<button class="stamp '+status+'" data-plant="'+p.id+'" aria-label="'+p.name+' status: '+status+'. Click to change.">'+status+'</button>';
+      var lv=(st.lv===null||st.lv===undefined)?'UNKNOWN':LEVELS[st.lv];
+      var out=st.out||0, wk=st.wk||0;
+      ph+='<div class="output"><div class="label">OUTPUT</div>'
+        +'<button class="level lv-'+lv+'" data-lv="'+p.id+'" aria-label="'+p.name+' output: '+lv+'. Click to change.">'+lv+'</button></div>';
+      ph+='<div class="pressure"><div class="label">MEN OUT</div>'
+        +'<div class="pr-row">'
+        +'<div class="tally" role="img" aria-label="'+out+(out===1?' man':' men')+' out">'+(out?tallyHTML(out):'<span class="dim">none</span>')+'</div>'
+        +'<div class="pr-ctl">'
+        +'<button data-p="'+p.id+'" data-d="1" aria-label="One more man out at '+p.name+'">+</button>'
+        +'<button data-p="'+p.id+'" data-d="-1" aria-label="One fewer man out at '+p.name+'">−</button>'
+        +'</div></div>'
+        +'<div class="facts">'+(st['in']||0)+' at work'
+        +' <span class="dim">·</span> '
+        +(status==='SETTLED'
+            ? (wk ? 'settled after '+wk+(wk===1?' week':' weeks')+' out' : 'settled')
+            : (wk ? 'out '+wk+(wk===1?' week':' weeks') : 'no weeks out'))
+        +'</div>';
+      if(st.moves&&st.moves.length){
+        ph+='<div class="moves">'+st.moves.map(esc).join(' ')+'</div>';
+      }
+      ph+='</div>';
+      if(st.spk&&st.spk.length){
+        ph+='<div class="speaks"><div class="label">WHO SPEAKS</div>';
+        st.spk.forEach(function(r){
+          ph+='<div class="row"><span class="tm">'+esc(r[0])+'</span> · '+esc(r[1])+'</div>';
+          if(r[2]&&r[2].length){ph+='<div class="pl">'+r[2].map(esc).join(', ')+'</div>';}
+        });
+        ph+='</div>';
+      }
+      ph+='</article>';
+    });
+    document.getElementById('plants').innerHTML=ph;
+
+    var th='';
+    TEAMS.forEach(function(t){
+      var list=postureList(t.id);
+      var pos=list[S.teams[t.id]];
+      th+='<div class="team"><span class="who">'+t.who+'</span>'
+        +'<button class="posture p-'+pos+'" data-team="'+t.id+'" aria-label="'+t.who+' posture: '+pos+'. Click to change.">'+pos+'</button></div>';
+    });
+    document.getElementById('teams').innerHTML=th;
+
+    var g=document.getElementById('gauge');
+    var gv=GAUGE[S.gauge||0];
+    g.textContent=gv; g.className='gauge g-'+gv;
+
+    var n=document.getElementById('notices');
+    if(n.innerText!==S.notices){n.innerText=S.notices;}
+    save();
+  }
+
+  document.body.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.id==='round'){S.round=S.round%5+1; render(); return;}
+    if(b.id==='gauge'){S.gauge=((S.gauge||0)+1)%GAUGE.length; render(); return;}
+    if(b.id==='mode'){
+      document.body.classList.toggle('present');
+      b.textContent=document.body.classList.contains('present')?'EDIT MODE':'PRESENTATION MODE';
+      return;
+    }
+    if(b.dataset.plant){
+      var pl=S.plants[b.dataset.plant]; pl.st=(pl.st+1)%STATUSES.length; render(); return;
+    }
+    if(b.dataset.p){
+      var pp=S.plants[b.dataset.p];
+      pp.out=Math.max(0,Math.min(20,(pp.out||0)+parseInt(b.dataset.d,10))); render(); return;
+    }
+    if(b.dataset.lv){
+      var pl2=S.plants[b.dataset.lv];
+      pl2.lv=(pl2.lv===null||pl2.lv===undefined)?0:(pl2.lv+1)%LEVELS.length; render(); return;
+    }
+    if(b.dataset.team){
+      var list=postureList(b.dataset.team);
+      S.teams[b.dataset.team]=(S.teams[b.dataset.team]+1)%list.length; render(); return;
+    }
+  });
+  document.getElementById('notices').addEventListener('input',function(e){
+    S.notices=e.target.innerText; save();
+  });
+
+  try{S=JSON.parse(decodeURIComponent(escape(atob('eyJyb3VuZCI6IDEsICJwbGFudHMiOiB7ImNvcm9uYXRpb24iOiB7InN0IjogMSwgIm91dCI6IDYsICJpbiI6IDAsICJsdiI6IDQsICJtb3ZlcyI6IFtdLCAic3BrIjogW10sICJ3ayI6IDB9LCAibmN0IjogeyJzdCI6IDAsICJvdXQiOiAwLCAiaW4iOiAxNiwgImx2IjogMCwgIm1vdmVzIjogW10sICJzcGsiOiBbXSwgIndrIjogMH0sICJwZXciOiB7InN0IjogMCwgIm91dCI6IDAsICJpbiI6IDExLCAibHYiOiAwLCAibW92ZXMiOiBbXSwgInNwayI6IFtdLCAid2siOiAwfSwgInJlZGR5IjogeyJzdCI6IDAsICJvdXQiOiAwLCAiaW4iOiA0LCAibHYiOiAwLCAibW92ZXMiOiBbXSwgInNwayI6IFtdLCAid2siOiAwfSwgInBvaW50IjogeyJzdCI6IDAsICJvdXQiOiAwLCAiaW4iOiA3LCAibHYiOiAwLCAibW92ZXMiOiBbXSwgInNwayI6IFtdLCAid2siOiAwfX0sICJ0ZWFtcyI6IHsiaG9zdGVsIjogMiwgImluc2lkZXIiOiAyLCAiaW5kaWFuIjogMywgImNvbG91cmVkIjogMywgIndoaXRlIjogMCwgInRvd25zaGlwIjogMSwgImNhdWN1cyI6IDF9LCAibm90aWNlcyI6ICJOT1RJQ0UgVE8gRU1QTE9ZRUVTLiBXb3JrIGNvbnRpbnVlZCBub3JtYWxseSB0aGlzIHdlZWsgYXQgTmF0YWwgQ29uc29saWRhdGVkIFRleHRpbGVzIGFuZCBhdCBQaW5ldG93biBFbmdpbmVlcmluZyBXb3JrcyBhbmQgYXQgUmVkZHkgR2FybWVudHMuIFx1MjAxNCBBIHN0b3BwYWdlIHdhcyByZXBvcnRlZCBhdCAxIHByZW1pc2VzIGFuZCBpcyByZWNlaXZpbmcgYXR0ZW50aW9uLiBcdTIwMTQgVGhlIHB1YmxpYyBpcyByZW1pbmRlZCB0aGF0IGdhdGhlcmluZ3MgcmVxdWlyZSB0aGUgcGVybWlzc2lvbiBvZiB0aGUgbWFnaXN0cmF0ZS4gXHUyMDE0IFRoZXJlIGlzIG5vIGNhdXNlIGZvciBhbGFybS4iLCAiZ2F1Z2UiOiAxfQ=='))));if(S.gauge===undefined){S.gauge=1;}}catch(e){load();} render();
+})();
+</script>
+</body>
+</html>
